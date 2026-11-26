@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Aldo Alfredo Sirait — Software Engineer (Backend) Portfolio</title>
+<meta name="description" content="Interactive 3D portfolio of Aldo Alfredo Sirait, Backend-focused Software Engineer (Go, PHP/Laravel). Drive through the circuit to explore skills, experience, and projects.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ CANVAS 3D ============ -->
+  <canvas id="app-canvas"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud">
+    <div id="hud-actions">
+      <button id="menu-btn" type="button">☰ <span id="menu-btn-label">Menu</span></button>
+      <button id="lang-btn" type="button" title="Language / Bahasa">🌐 <span id="lang-btn-label">ID</span></button>
+      <button id="cam-btn" type="button" title="C">🎥 <span id="cam-btn-label"></span></button>
+    </div>
+    <div id="route-status"></div>
+    <div id="toast"></div>
+    <div id="speed-hud">
+      <div id="speed-label"></div>
+      <div id="speed-bar-track"><div id="speed-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ============ JOYSTICK ANALOG (perangkat sentuh) ============ -->
+  <div id="joystick">
+    <div id="joystick-base"><div id="joystick-knob"></div></div>
+  </div>
+
+  <!-- ============ PILIH BAHASA (layar awal, tanpa kata sandi) ============ -->
+  <div id="lang-screen">
+    <div id="lang-card">
+      <div class="lang-emoji">🏎️</div>
+      <h1>Aldo Alfredo Sirait</h1>
+      <p class="lang-role">Software Engineer · Backend Developer</p>
+      <p class="lang-ask">Pilih bahasa / Choose your language</p>
+      <div class="lang-btn-row">
+        <button type="button" class="lang-choice" data-lang="id"><span class="lang-flag">🇮🇩</span> Bahasa Indonesia</button>
+        <button type="button" class="lang-choice" data-lang="en"><span class="lang-flag">🇬🇧</span> English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ KARTU STASIUN ============ -->
+  <div id="station-screen" role="dialog" aria-modal="true" aria-labelledby="st-title">
+    <div id="station-card">
+      <button id="st-lang" type="button" title="Language / Bahasa">🌐 <span id="st-lang-label">ID</span></button>
+      <button id="st-x" type="button" aria-label="Close">✕</button>
+      <div class="st-head">
+        <div id="st-badge"></div>
+        <div>
+          <div id="st-step"></div>
+          <h2 id="st-title"></h2>
+        </div>
+      </div>
+      <div id="st-media"></div>
+      <div id="st-body"></div>
+      <div class="st-actions"><button id="st-close" type="button"></button></div>
+    </div>
+  </div>
+
+  <!-- ============ MENU LONCAT BAGIAN ============ -->
+  <div id="menu-screen">
+    <div id="menu-card">
+      <h2 id="menu-title"></h2>
+      <p id="menu-hint"></p>
+      <div id="menu-list"></div>
+      <button id="menu-close" type="button"></button>
+    </div>
+  </div>
+
+  <!-- ============ LOADING ============ -->
+  <div id="loading-screen"><div id="loading-text">Loading... 🏁</div></div>
+
+  <!-- Three.js r147, build non-module (global THREE), versi dipin. Lihat README: Log Keputusan Desain. -->
+  <script src="https://unpkg.com/three@0.147.0/build/three.js"></script>
+  <script src="lang/id.js"></script>
+  <script src="lang/en.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
